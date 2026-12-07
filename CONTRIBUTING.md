@@ -25,7 +25,7 @@ python3 tools/check_prefs.py /path/to/unpacked/zen src/prefs/lite.js src/prefs/m
 
 `tools/check_prefs.py` extracts pref names from `libxul.so`, default pref files, and both `omni.ja` archives to verify that every preference in `src/prefs/lite.js` and `src/prefs/max.js` exists in the target Zen build.
 
-### Offline Python unit tests
+### 2. Offline Python Unit Tests (All Platforms)
 
 The Python suites run completely offline and do not require a Zen Browser
 tarball, a display server, or `xvfb-run`:
@@ -37,7 +37,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 These tests cover preference and configuration integrity, installer dry-runs,
 benchmark helpers, asset generation, and the unloader decision logic.
 
-### 2. Linux Install & Unloader E2E Tests
+### 3. Linux Install & Unloader E2E Tests
 
 Requires `tar`, `xz`, `sha256sum`, `python3`, and `xvfb-run` (for `test_unloader.sh`):
 
@@ -47,7 +47,7 @@ bash tests/test_unloader.sh /path/to/zen.linux-x86_64.tar.xz lite
 bash tests/test_unloader.sh /path/to/zen.linux-x86_64.tar.xz max
 ```
 
-### 3. macOS Install & Unloader E2E Tests
+### 4. macOS Install & Unloader E2E Tests
 
 Requires a local `zen.macos-universal.dmg` disk image and `python3`:
 
@@ -62,7 +62,7 @@ for tier in lite max; do
 done
 ```
 
-### 4. Windows Install & Unloader E2E Tests
+### 5. Windows Install & Unloader E2E Tests
 
 Run from Windows PowerShell 5.1+ with a local `zen.installer.exe`:
 
@@ -97,4 +97,3 @@ python3 tools/render_assets.py
 - Keep `shellcheck -S style` clean across `install.sh`, `install-macos.sh`, and `tests/*.sh`.
 - Verify any changes to `src/prefs/*.js` against `tools/check_prefs.py` and keep `README.md` / `README.tr.md` documentation aligned with behavior and defaults.
 - Use focused branches and atomic pull requests summarizing the change and observed local/CI test results.
-

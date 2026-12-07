@@ -74,6 +74,17 @@ Tüm ayarlar *varsayılan* değer olarak kurulur. `about:config` veya Ayarlar'da
 
 **max**, site izolasyonunu (Fission) kapatır. Farklı sitelerin sayfaları yine aynı süreci paylaşabilir. Bu durumda bir sekmedeki istismar veya Spectre tarzı bir saldırı, diğer sitelerin verilerinden yalıtılmış olmaz. Ölçümde max yalnızca tüm sekmeler yüklüyken daha iyiydi: Zen'e göre %20 daha az, lite'ta %13. Sekmeler uyutulduktan sonra lite'tan iyi değildi (−%55'e karşı −%60).
 
+## Testler
+
+| Test | Ne doğrular? |
+| --- | --- |
+| [`tests/e2e_unloader.py`](./tests/e2e_unloader.py) | Linux, Windows ve macOS'ta beş yerel sayfayla kurulu tarayıcıyı başlatır. Boşta kalan sekmelerin uyutulduğunu; seçili, sabitlenmiş ve kaydedilmemiş sekmelerin korunduğunu ve ilgili profil ayarlarının etkin olduğunu denetler. |
+| [`tests/test_install.sh`](./tests/test_install.sh), [`test_install.ps1`](./tests/test_install.ps1), [`test_install_macos.sh`](./tests/test_install_macos.sh) | Kurulum, yerinde güncelleme, katman değiştirme, profil seçeneği, Zen Browser Lite'ın oluşturmadığı klasörleri reddetme ve profilleri koruyarak kaldırma işlemlerini denetler. Windows'ta 7-Zip, `tar.exe` ve `7zr.exe` ile açma yöntemleri ve tarayıcı kaydı da test edilir. |
+| [`tools/check_prefs.py`](./tools/check_prefs.py) | Zen Browser Lite'ın ayarladığı her tercihin kullanılan Zen derlemesinde bulunduğunu doğrular. |
+| [`python3 -m unittest discover -s tests -p 'test_*.py' -v`](./tests/) | Çevrimdışı Python birim testleri: tercih ve yapılandırma bütünlüğü, kurulum dry-run'ları, benchmark yardımcıları, görsel üretimi ve sekme uyutucu mantığı; Zen arşivi, ağ bağlantısı veya `xvfb-run` gerekmez. |
+
+CI, her değişiklikte ve her pazartesi en yeni Zen sürümüne karşı testleri Ubuntu, Windows ve macOS üzerinde çalıştırır.
+
 ## Teşekkür ve atıf
 
 - **[Zen Browser](https://github.com/zen-browser/desktop)**: Zen ekibi. Bu projenin kurup ayarladığı tarayıcı. MPL-2.0.
